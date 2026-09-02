@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+
+import argparse
+import json
+import os
+
+from Port_Scanner import scan_web_ports
+from Path_Fuzzer import run_directory_fuzzing
+from Auth_Bruteforcer import run_auth_bruteforce
+
+def main():
+    parser = argparse.ArgumentParser(description="IoT Web Security Tester")
+    
+    parser.add_argument("-t", "--target", required=True, help="IP urządzenia")
+    parser.add_argument("-w", "--wordlist", default="common.txt", help="Słownik ścieżek (domyślnie: common.txt)")
+    # ZMIANA: Skrypt domyślnie ładuje teraz Twój fizyczny plik kredki.txt
+    parser.add_argument("-pw", "--passwords", default="kredki.txt", help="Słownik z hasłami (domyślnie: kredki.txt)")
+    parser.add_argument("-v", "--verbose", action="store_true", help="Wyświetla wyniki na bieżąco w terminalu")
+    parser.add_argument("-sa", "--save-all", action="store_true", help="Zachowuje pliki pośrednie")
+    
+    args = parser.parse_args()
+
+    # Zabezpieczenia: czy pliki fizycznie istnieją na dysku przed startem?
+    if not os.path.exists(args.wordlist):
+        print(f"[!] BŁĄD: Plik słownika ścieżek '{args.wordlist}' nie istnieje!")
+        return
+
+    if not os.path.exists(args.passwords):
+        print(f"[!] BŁĄD: Plik słownika haseł '{args.passwords}' nie istnieje w tym folderze!")
+        return
+
+    if args.verbose: print("") 
+    print(f">>> Rozpoczynam automatyczny test dla: {args.target}")
+    
+    # 1. Nmap
+    nmap_results = scan_web_ports(args.target, verbose=args.verbose, save_all=args.save_all)
+    
+    if not nmap_results or not nmap_results.get("open_ports"):
+        if args.verbose: print("[-] Nie znaleziono otwartych portów HTTP/HTTPS. Koniec.")
+        return
+
+    # 2. Ffuf
+    fuzz_results = run_directory_fuzzing(nmap_results, args.wordlist, verbose=args.verbose, save_all=args.save_all)
+    
+    # 3. Bruteforce Logowań (używamy args.passwords)
+    auth_results = run_auth_bruteforce(fuzz_results, pass_wordlist=args.passwords, verbose=args.verbose)
+    
+    # 4. Zapis Raportu
+    final_report = f"final_report_{args.target}.json"
+    with open(final_report, "w", encoding="utf-8") as f:
+        json.dump({
+            "recon": nmap_results, 
+            "fuzzing": fuzz_results,
+            "auth_bypass": auth_results
+        }, f, indent=4)
+        
+    print(f"\n[DONE] Pełne wyniki zapisano w: {final_report}\n")
+    
+
+if __name__ == "__main__":
+    main()

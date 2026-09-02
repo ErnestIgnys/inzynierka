@@ -1,0 +1,64 @@
+Wymagania wstępne: Narzędzia systemowe
+Nasz kombajn działa jako "orkiestrator" – steruje zewnętrznymi narzędziami pentestowymi z poziomu Pythona. Zanim uruchomimy kod, system operacyjny (najlepiej Linux/Kali/Parrot) musi posiadać zainstalowane poniższe pakiety.
+
+1. Nmap (Network Mapper)
+Wykorzystywany przez moduł Port_Scanner.py do mapowania otwartych portów i detekcji wersji usług (np. Apache).
+
+Instalacja (Debian/Ubuntu/Kali):
+
+Bash
+sudo apt update
+sudo apt install nmap -y
+2. Ffuf (Fuzz Faster U Fool)
+Wykorzystywany przez moduł Path_Fuzzer.py do błyskawicznego wykrywania ukrytych ścieżek i paneli logowania.
+
+Instalacja (Debian/Ubuntu/Kali):
+
+Bash
+sudo apt install ffuf -y
+(Alternatywnie, najnowszą wersję można pobrać bezpośrednio z repozytorium twórców, jeśli dystrybucja posiada starszą wersję w menedżerze pakietów).
+
+Konfiguracja Środowiska Python (Biblioteki)
+Główna logika aplikacji, orkiestracja zadań (Main.py) oraz autorski moduł łamania haseł (Auth_Bruteforcer.py) zostały napisane w języku Python 3.
+
+Skrypt wykorzystuje wiele modułów wbudowanych (takich jak os, json, argparse, urllib.parse), które są dostępne "od ręki". Wymaga jednak doinstalowania dwóch zewnętrznych bibliotek do analizy ruchu HTTP i parsowania drzewa DOM.
+
+Zalecana praktyka inżynierska: Uruchamiaj narzędzie w wirtualnym środowisku, aby nie zaśmiecać głównego systemu.
+
+Krok 1: Utworzenie i aktywacja środowiska wirtualnego (opcjonalnie, ale zalecane)
+
+Bash
+python3 -m venv venv
+source venv/bin/activate
+Krok 2: Instalacja zależności
+Do poprawnego działania modułu Auth_Bruteforcer.py niezbędne są następujące pakiety:
+
+requests: Służy do obsługi żądań HTTP/HTTPS, zarządzania sesjami (ciasteczka) oraz ignorowania błędów certyfikatów SSL (verify=False).
+
+beautifulsoup4: Silnik parsujący kod HTML. Niezbędny do analizy struktury DOM, dynamicznego wyciągania tokenów Anti-CSRF z ukrytych formularzy oraz weryfikacji sukcesu logowania (Heurystyka 4.0).
+
+Można je zainstalować pojedynczą komendą:
+
+Bash
+pip install requests beautifulsoup4
+Plik requirements.txt (Standard branżowy)
+Aby ułatwić życie innym programistom i analitykom, stwórz w głównym folderze projektu plik o nazwie requirements.txt. To absolutny standard, dzięki któremu każdy będzie mógł zainstalować wszystkie biblioteki jednym poleceniem.
+
+Zawartość pliku requirements.txt powinna wyglądać następująco:
+
+Plaintext
+requests==2.31.0
+beautifulsoup4==4.12.3
+(Uwaga: podanie konkretnych wersji – tzw. "version pinning" – gwarantuje, że skrypt zadziała dokładnie tak samo na innym komputerze).
+
+Dzięki temu, wdrożenie całego środowiska Python przez innego użytkownika sprowadzi się do wpisania:
+
+Bash
+pip install -r requirements.txt
+Weryfikacja instalacji
+Aby upewnić się, że całe środowisko zostało skonfigurowane poprawnie, użytkownik powinien wywołać ekran pomocy głównego skryptu:
+
+Bash
+chmod +x Main.py
+./Main.py --help
+Jeśli na ekranie wyświetli się lista flag (np. -t, -pw, -v) i program nie wyrzuci błędu o brakujących modułach (ModuleNotFoundError), oznacza to, że kombajn jest w 100% gotowy do prowadzenia testów penetracyjnych na infrastrukturze IoT.
