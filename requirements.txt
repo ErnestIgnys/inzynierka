@@ -1,0 +1,10 @@
+# Zaleznosci Pythona dla IoT Web Security Tester.
+# Instalacja (najlepiej w venv):  pip install -r requirements.txt
+#
+# Uwaga: oprocz tych pakietow narzedzie wymaga zewnetrznych binariow
+# systemowych: nmap oraz ffuf (musza byc w PATH).
+
+Flask>=3.0            # interfejs webowy (app.py)
+python-nmap>=0.7.1    # import nmap  -> Port_Scanner.py
+requests>=2.31        # Auth_Bruteforcer.py
+beautifulsoup4>=4.12  # import bs4   -> Auth_Bruteforcer.py

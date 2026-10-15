@@ -1,0 +1,213 @@
+/* =========================================================================
+   IoT Web Security Tester - ciemny motyw granatowo-pomaranczowy
+   Czysty CSS, bez frameworkow.
+   ========================================================================= */
+
+:root {
+    --navy-900: #0a0f1f;   /* tlo glowne */
+    --navy-800: #111831;   /* karty */
+    --navy-700: #1a2342;   /* obramowania / naglowki tabel */
+    --navy-600: #243056;   /* hover / linie */
+    --orange:   #ff7a1a;   /* glowny akcent */
+    --orange-soft: #ff9a4d;
+    --text:     #e8ecf5;
+    --text-dim: #9aa5c0;
+    --green:    #3ddc84;   /* sukces (zlamane loginy) */
+    --red:      #ff5566;   /* bledy */
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--navy-900);
+    color: var(--text);
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+}
+
+/* ---- Naglowek ---------------------------------------------------------- */
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    margin: 0 0 .35rem;
+    font-size: 1.9rem;
+    letter-spacing: .5px;
+    color: var(--orange);
+}
+
+header p {
+    margin: 0;
+    color: var(--text-dim);
+    font-size: .95rem;
+}
+
+/* ---- Karta / panel ----------------------------------------------------- */
+.card {
+    background: var(--navy-800);
+    border: 1px solid var(--navy-700);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ---- Formularz --------------------------------------------------------- */
+.scan-form {
+    display: flex;
+    gap: .75rem;
+    flex-wrap: wrap;
+}
+
+.scan-form input[type="text"] {
+    flex: 1 1 240px;
+    padding: .8rem 1rem;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--navy-900);
+    border: 1px solid var(--navy-600);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color .15s;
+}
+
+.scan-form input[type="text"]:focus {
+    border-color: var(--orange);
+}
+
+.scan-form button {
+    padding: .8rem 1.6rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a1000;
+    background: var(--orange);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .15s, transform .05s;
+}
+
+.scan-form button:hover:not(:disabled) { background: var(--orange-soft); }
+.scan-form button:active:not(:disabled) { transform: translateY(1px); }
+.scan-form button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* ---- Status / progres -------------------------------------------------- */
+#status {
+    display: none;
+    align-items: center;
+    gap: .75rem;
+    margin-top: 1.25rem;
+    padding: .9rem 1.1rem;
+    background: var(--navy-900);
+    border: 1px solid var(--navy-600);
+    border-left: 4px solid var(--orange);
+    border-radius: 8px;
+    color: var(--orange-soft);
+    font-weight: 500;
+}
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 3px solid var(--navy-600);
+    border-top-color: var(--orange);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+    flex: 0 0 auto;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- Komunikat bledu --------------------------------------------------- */
+#error {
+    display: none;
+    margin-top: 1.25rem;
+    padding: .9rem 1.1rem;
+    background: rgba(255, 85, 102, .1);
+    border: 1px solid var(--red);
+    border-radius: 8px;
+    color: var(--red);
+    font-weight: 500;
+}
+
+/* ---- Wyniki ------------------------------------------------------------ */
+#results { display: none; }
+
+.result-section { margin-bottom: 1.5rem; }
+.result-section:last-child { margin-bottom: 0; }
+
+.result-section h2 {
+    font-size: 1.15rem;
+    margin: 0 0 .75rem;
+    padding-bottom: .4rem;
+    border-bottom: 2px solid var(--orange);
+    color: var(--orange);
+}
+
+.empty-note {
+    color: var(--text-dim);
+    font-style: italic;
+    padding: .5rem 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .92rem;
+}
+
+th, td {
+    text-align: left;
+    padding: .55rem .7rem;
+    border-bottom: 1px solid var(--navy-700);
+    word-break: break-all;
+}
+
+th {
+    color: var(--text-dim);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: .78rem;
+    letter-spacing: .5px;
+    background: var(--navy-700);
+}
+
+tbody tr:hover { background: var(--navy-700); }
+
+.badge {
+    display: inline-block;
+    padding: .15rem .55rem;
+    border-radius: 6px;
+    font-size: .8rem;
+    font-weight: 600;
+    background: var(--navy-600);
+    color: var(--text);
+}
+
+/* Sekcja sukcesu - zlamane loginy */
+.success-section h2 { border-bottom-color: var(--green); color: var(--green); }
+.success-section table th { color: var(--green); }
+.cred {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    color: var(--green);
+    font-weight: 600;
+}
+
+footer {
+    text-align: center;
+    margin-top: 2.5rem;
+    color: var(--text-dim);
+    font-size: .8rem;
+}
