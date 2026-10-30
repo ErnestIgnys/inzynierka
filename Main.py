@@ -7,6 +7,7 @@ import os
 from Port_Scanner import scan_web_ports
 from Path_Fuzzer import run_directory_fuzzing
 from Auth_Bruteforcer import run_auth_bruteforce
+from Recommender import build_recommendations
 
 def main():
     parser = argparse.ArgumentParser(description="IoT Web Security Tester")
@@ -44,14 +45,23 @@ def main():
     
     # 3. Bruteforce Logowań (używamy args.passwords)
     auth_results = run_auth_bruteforce(fuzz_results, pass_wordlist=args.passwords, verbose=args.verbose)
-    
-    # 4. Zapis Raportu
+
+    # 4. Rekomendacje Blue Team (na podstawie wyników powyżej)
+    report_data = {
+        "recon": nmap_results,
+        "fuzzing": fuzz_results,
+        "auth_bypass": auth_results,
+    }
+    recommendations = build_recommendations(report_data, verbose=args.verbose)
+
+    # 5. Zapis Raportu
     final_report = f"final_report_{args.target}.json"
     with open(final_report, "w", encoding="utf-8") as f:
         json.dump({
-            "recon": nmap_results, 
+            "recon": nmap_results,
             "fuzzing": fuzz_results,
-            "auth_bypass": auth_results
+            "auth_bypass": auth_results,
+            "recommendations": recommendations
         }, f, indent=4)
         
     print(f"\n[DONE] Pełne wyniki zapisano w: {final_report}\n")

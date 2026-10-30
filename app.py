@@ -29,6 +29,7 @@ from flask import Flask, jsonify, render_template, request
 from Port_Scanner import scan_web_ports
 from Path_Fuzzer import run_directory_fuzzing
 from Auth_Bruteforcer import run_auth_bruteforce
+from Recommender import build_recommendations
 
 app = Flask(__name__)
 
@@ -90,11 +91,13 @@ def scan():
         if not nmap_results or not nmap_results.get("open_ports"):
             # Brak otwartych portow - zwracamy spojny raport (HTTP 200),
             # front pokaze "Brak otwartych portow HTTP/HTTPS".
-            return jsonify({
+            empty_report = {
                 "recon": nmap_results or {"ip": target, "open_ports": []},
                 "fuzzing": None,
                 "auth_bypass": None,
-            }), 200
+            }
+            empty_report["recommendations"] = build_recommendations(empty_report)
+            return jsonify(empty_report), 200
 
         # KROK 2: Ffuf
         fuzz_results = run_directory_fuzzing(nmap_results, wordlist_path)
@@ -102,12 +105,16 @@ def scan():
         # KROK 3: Bruteforce logowan
         auth_results = run_auth_bruteforce(fuzz_results, pass_wordlist=passwords_path)
 
-        # KROK 4: Zwrot calego raportu (ten sam ksztalt co final_report).
-        return jsonify({
+        # KROK 4: Rekomendacje Blue Team na podstawie wszystkich wynikow.
+        report_data = {
             "recon": nmap_results,
             "fuzzing": fuzz_results,
             "auth_bypass": auth_results,
-        }), 200
+        }
+        report_data["recommendations"] = build_recommendations(report_data)
+
+        # KROK 5: Zwrot calego raportu (ten sam ksztalt co final_report).
+        return jsonify(report_data), 200
 
     except Exception as e:
         # Sensowny kod + komunikat JSON zamiast golego 500 bez tresci.

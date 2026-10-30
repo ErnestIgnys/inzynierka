@@ -1,0 +1,134 @@
+{
+  "_opis": "Baza wiedzy Blue Team. Mapuje to, co wykryl skaner (nazwy uslug z nmap, znalezione sciezki, zlamane loginy) na konkretne rekomendacje naprawcze. Plik jest celowo oddzielony od logiki - mozna go rozszerzac bez zmiany kodu Pythona.",
+
+  "services": {
+    "rtsp": {
+      "severity": "WYSOKI",
+      "label": "Strumien RTSP (kamera / urzadzenie wideo)",
+      "ryzyko": "Protokol RTSP w urzadzeniach IoT czesto dziala bez uwierzytelnienia lub z domyslnym haslem (admin/admin), co pozwala na podglad obrazu z kamery.",
+      "recommendations": [
+        "Ustaw silne, unikalne haslo na strumieniu RTSP i wylacz konto domyslne producenta.",
+        "Odseparuj urzadzenia IoT do osobnego VLAN-u / podsieci i zablokuj port 554 na firewallu od strony internetu (brak port-forwardingu).",
+        "Jesli zdalny podglad jest wymagany, udostepniaj go przez VPN lub RTSP over TLS (rtsps), a nie bezposrednio."
+      ]
+    },
+    "http": {
+      "severity": "SREDNI",
+      "label": "Panel webowy po HTTP (bez szyfrowania)",
+      "ryzyko": "Ruch HTTP jest jawny - haslo logowania do panelu mozna przechwycic w tej samej sieci (sniffing).",
+      "recommendations": [
+        "Wymus HTTPS (TLS) i przekierowanie z HTTP na HTTPS; wylacz czysty HTTP tam, gdzie to mozliwe.",
+        "Ogranicz dostep do panelu administracyjnego do zaufanej podsieci / listy adresow IP (ACL).",
+        "Zaktualizuj firmware urzadzenia - wykryta wersja serwera moze miec znane podatnosci (sprawdz CVE dla produktu z kolumny 'Wersja')."
+      ]
+    },
+    "https": {
+      "severity": "NISKI",
+      "label": "Panel webowy po HTTPS",
+      "ryzyko": "Szyfrowanie jest obecne, ale sam fakt wystawienia panelu zarzadzania zwieksza powierzchnie ataku.",
+      "recommendations": [
+        "Sprawdz, czy certyfikat nie jest samopodpisany/przeterminowany i czy wylaczono stare protokoly (SSLv3, TLS 1.0/1.1).",
+        "Ogranicz dostep do panelu do zaufanej podsieci i wlacz blokade po kilku nieudanych logowaniach (rate limiting).",
+        "Zaktualizuj firmware - zweryfikuj CVE dla wykrytej wersji serwera."
+      ]
+    },
+    "telnet": {
+      "severity": "KRYTYCZNY",
+      "label": "Usluga Telnet",
+      "ryzyko": "Telnet przesyla dane i hasla jawnym tekstem i jest klasycznym wektorem przejecia urzadzen IoT (botnet Mirai).",
+      "recommendations": [
+        "Natychmiast wylacz Telnet na urzadzeniu.",
+        "Jesli zdalny dostep do konsoli jest potrzebny, uzyj wylacznie SSH z uwierzytelnianiem kluczem.",
+        "Zablokuj port 23 na firewallu i zmien wszystkie domyslne hasla."
+      ]
+    },
+    "ftp": {
+      "severity": "WYSOKI",
+      "label": "Serwer FTP",
+      "ryzyko": "FTP przesyla poswiadczenia jawnie, a czesto dopuszcza logowanie anonimowe.",
+      "recommendations": [
+        "Wylacz logowanie anonimowe i przejdz na SFTP/FTPS zamiast czystego FTP.",
+        "Ogranicz dostep do zaufanych adresow IP i ustaw silne haslo.",
+        "Jesli usluga nie jest potrzebna - wylacz ja."
+      ]
+    },
+    "ssh": {
+      "severity": "SREDNI",
+      "label": "Serwer SSH",
+      "ryzyko": "SSH jest bezpieczne, ale slabe haslo lub stara wersja demona to realne ryzyko przejecia.",
+      "recommendations": [
+        "Wylacz logowanie haslem i wymus uwierzytelnianie kluczem publicznym.",
+        "Zablokuj zdalne logowanie na konto root (PermitRootLogin no) i wlacz fail2ban / rate limiting.",
+        "Zaktualizuj demona SSH i ogranicz dostep do zaufanej podsieci."
+      ]
+    },
+    "upnp": {
+      "severity": "WYSOKI",
+      "label": "Usluga UPnP",
+      "ryzyko": "UPnP potrafi automatycznie otwierac porty na routerze, wystawiajac urzadzenie do internetu bez wiedzy uzytkownika.",
+      "recommendations": [
+        "Wylacz UPnP na routerze, jesli nie jest absolutnie wymagane.",
+        "Recznie skonfiguruj przekierowania portow tylko dla potrzebnych uslug.",
+        "Odseparuj urzadzenia IoT do osobnej podsieci."
+      ]
+    },
+    "mqtt": {
+      "severity": "WYSOKI",
+      "label": "Broker MQTT",
+      "ryzyko": "Brokery MQTT w IoT czesto dzialaja bez uwierzytelnienia i bez TLS, co pozwala podsluchiwac i wstrzykiwac komunikaty.",
+      "recommendations": [
+        "Wlacz uwierzytelnianie (login/haslo) i autoryzacje tematow (ACL) na brokerze.",
+        "Wymus TLS na porcie 8883 zamiast czystego 1883.",
+        "Ogranicz dostep do brokera do zaufanej podsieci."
+      ]
+    }
+  },
+
+  "findings": {
+    "default_credentials": {
+      "severity": "KRYTYCZNY",
+      "label": "Zlamano logowanie domyslnym / slabym haslem",
+      "ryzyko": "Skaner zalogowal sie do panelu przy uzyciu poswiadczen ze slownika - atakujacy przejmie urzadzenie w kilka sekund.",
+      "recommendations": [
+        "Natychmiast zmien zlamane haslo na dlugie i unikalne (min. 12 znakow, nie slownikowe).",
+        "Usun lub zmien nazwe domyslnych kont producenta (admin, root).",
+        "Wlacz blokade konta / rate limiting po kilku nieudanych probach logowania, aby utrudnic atak slownikowy.",
+        "Tam gdzie to mozliwe, wlacz uwierzytelnianie dwuskladnikowe (2FA)."
+      ]
+    },
+    "exposed_login_panel": {
+      "severity": "SREDNI",
+      "label": "Wystawiony panel logowania / administracyjny",
+      "ryzyko": "Fuzzing znalazl sciezke z panelem logowania - to cel ataku slownikowego i exploitow.",
+      "recommendations": [
+        "Ogranicz dostep do panelu do zaufanej podsieci / VPN (nie wystawiaj go do internetu).",
+        "Zmien domyslna sciezke panelu, jesli urzadzenie na to pozwala, i wlacz rate limiting.",
+        "Upewnij sie, ze panel ma silne haslo (patrz: zlamane loginy)."
+      ]
+    },
+    "sensitive_path": {
+      "severity": "SREDNI",
+      "label": "Wystawiona wrazliwa sciezka (config / backup / setup)",
+      "ryzyko": "Znaleziono sciezke mogaca ujawniac konfiguracje lub kopie zapasowe urzadzenia.",
+      "recommendations": [
+        "Zablokuj dostep do plikow konfiguracyjnych i kopii zapasowych z poziomu serwera WWW.",
+        "Usun pliki instalacyjne/setup po zakonczeniu konfiguracji urzadzenia.",
+        "Ogranicz dostep do tych sciezek do zaufanej podsieci."
+      ]
+    },
+    "auth_protected_endpoint": {
+      "severity": "NISKI",
+      "label": "Endpoint chroniony uwierzytelnieniem (HTTP 401)",
+      "ryzyko": "Zasob wymaga logowania - dobra praktyka, ale warto zweryfikowac sile mechanizmu.",
+      "recommendations": [
+        "Upewnij sie, ze stosowane jest silne haslo i blokada po nieudanych probach.",
+        "Sprawdz, czy uwierzytelnianie nie opiera sie na HTTP Basic po nieszyfrowanym HTTP."
+      ]
+    }
+  },
+
+  "keywords": {
+    "exposed_login_panel": ["login", "signin", "admin", "panel", "cgi-bin", "dashboard", "manager", "console"],
+    "sensitive_path": ["config", "backup", ".bak", "setup", "install", "phpinfo", "db", "sql", ".env", "web.config"]
+  }
+}

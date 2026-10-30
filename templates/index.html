@@ -50,6 +50,12 @@
                 <h2>3. Zlamane loginy</h2>
                 <div id="auth-out"></div>
             </div>
+
+            <!-- 4. Rekomendacje Blue Team -->
+            <div class="result-section blue-team-section">
+                <h2>4. Rekomendacje (Blue Team)</h2>
+                <div id="reco-out"></div>
+            </div>
         </div>
 
         <footer>Praca inzynierska &middot; narzedzie do testow bezpieczenstwa urzadzen IoT</footer>
@@ -164,10 +170,35 @@
                 <tbody>${rows}</tbody></table>`;
         }
 
+        function renderReco(reco) {
+            const items = (reco && reco.items) || [];
+            if (items.length === 0) {
+                return emptyNote("Brak rekomendacji - skaner nie wykryl nic, co wymaga uwagi.");
+            }
+            return items.map(it => {
+                const sev = esc(it.severity);
+                const recs = (it.recommendations || [])
+                    .map(r => `<li>${esc(r)}</li>`).join("");
+                const ryzyko = it.ryzyko
+                    ? `<p class="reco-risk">${esc(it.ryzyko)}</p>` : "";
+                return `
+                    <div class="reco-card sev-${sev}">
+                        <div class="reco-head">
+                            <span class="sev-badge sev-${sev}">${sev}</span>
+                            <span class="reco-label">${esc(it.label)}</span>
+                        </div>
+                        <p class="reco-trigger">Powod: ${esc(it.trigger)}</p>
+                        ${ryzyko}
+                        <ul class="reco-list">${recs}</ul>
+                    </div>`;
+            }).join("");
+        }
+
         function renderResults(data) {
             document.getElementById("ports-out").innerHTML = renderPorts(data.recon);
             document.getElementById("paths-out").innerHTML = renderPaths(data.fuzzing);
             document.getElementById("auth-out").innerHTML  = renderAuth(data.auth_bypass);
+            document.getElementById("reco-out").innerHTML  = renderReco(data.recommendations);
             resultsBox.style.display = "block";
         }
 

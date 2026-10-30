@@ -205,6 +205,76 @@ tbody tr:hover { background: var(--navy-700); }
     font-weight: 600;
 }
 
+/* ---- Sekcja Blue Team (rekomendacje) ----------------------------------- */
+.blue-team-section h2 {
+    border-bottom-color: #4da6ff;
+    color: #4da6ff;
+}
+
+.reco-card {
+    background: var(--navy-900);
+    border: 1px solid var(--navy-700);
+    border-left: 4px solid var(--navy-600);
+    border-radius: 8px;
+    padding: .9rem 1.1rem;
+    margin-bottom: .9rem;
+}
+.reco-card:last-child { margin-bottom: 0; }
+
+.reco-head {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: .5rem;
+}
+
+.reco-label {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.sev-badge {
+    display: inline-block;
+    padding: .12rem .5rem;
+    border-radius: 6px;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: #0a0f1f;
+}
+
+/* Kolory wg poziomu waznosci - takie same dla ramki karty i dla plakietki. */
+.sev-KRYTYCZNY { border-left-color: var(--red); }
+.sev-badge.sev-KRYTYCZNY { background: var(--red); color: #fff; }
+.sev-WYSOKI { border-left-color: var(--orange); }
+.sev-badge.sev-WYSOKI { background: var(--orange); }
+.sev-SREDNI { border-left-color: #e8c93a; }
+.sev-badge.sev-SREDNI { background: #e8c93a; }
+.sev-NISKI { border-left-color: #4da6ff; }
+.sev-badge.sev-NISKI { background: #4da6ff; }
+.sev-INFO { border-left-color: var(--text-dim); }
+.sev-badge.sev-INFO { background: var(--text-dim); }
+
+.reco-trigger {
+    margin: 0 0 .4rem;
+    font-size: .85rem;
+    color: var(--text-dim);
+}
+
+.reco-risk {
+    margin: 0 0 .5rem;
+    font-size: .88rem;
+    color: var(--text);
+}
+
+.reco-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    font-size: .9rem;
+}
+.reco-list li { margin-bottom: .3rem; }
+
 footer {
     text-align: center;
     margin-top: 2.5rem;
