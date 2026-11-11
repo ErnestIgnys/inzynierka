@@ -21,12 +21,16 @@ def run_directory_fuzzing(nmap_results, wordlist_path, verbose=False, save_all=F
         ffuf_cmd = [
             "ffuf", "-w", wordlist_path, "-u", target_url,
             "-t", "10", "-mc", "200,204,301,302,307,401",
-            "-ac", # Flaga automatycznej kalibracji 
+            "-ac", # Flaga automatycznej kalibracji
+            "-timeout", "10", # Limit na pojedyncze zadanie (sek.) - nie wisimy na gluchym porcie
             "-o", output_file, "-of", "json"
         ]
 
         try:
-            subprocess.run(ffuf_cmd, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            # timeout na caly skan portu - gdy cel nie odpowiada, przerywamy po 5 min
+            # zamiast wisiec w nieskonczonosc.
+            subprocess.run(ffuf_cmd, check=False, timeout=300,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             
             if os.path.exists(output_file):
                 with open(output_file, 'r') as f:

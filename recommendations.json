@@ -85,6 +85,36 @@
   },
 
   "findings": {
+    "sql_injection": {
+      "severity": "KRYTYCZNY",
+      "label": "Wstrzykniecie SQL (SQL Injection)",
+      "ryzyko": "Formularz przekazuje dane uzytkownika wprost do zapytania SQL. Atakujacy moze odczytac lub zmodyfikowac cala baze (loginy, hasla, konfiguracje urzadzenia).",
+      "recommendations": [
+        "Uzywaj zapytan parametryzowanych (prepared statements) zamiast sklejania stringow SQL.",
+        "Waliduj i ograniczaj dane wejsciowe po stronie serwera (typ, dlugosc, dozwolone znaki).",
+        "Uruchom aplikacje na koncie bazy o minimalnych uprawnieniach i nie pokazuj surowych bledow SQL uzytkownikowi."
+      ]
+    },
+    "xss_reflected": {
+      "severity": "WYSOKI",
+      "label": "Cross-Site Scripting (XSS odbity)",
+      "ryzyko": "Dane z formularza wracaja na strone bez kodowania HTML. Atakujacy moze wykonac skrypt w przegladarce ofiary (kradziez sesji admina, zmiana ustawien urzadzenia).",
+      "recommendations": [
+        "Koduj dane wyjsciowe zaleznie od kontekstu (HTML/atrybut/JS) - np. biblioteka szablonow z auto-escapingiem.",
+        "Wprowadz naglowek Content-Security-Policy (CSP) ograniczajacy zrodla skryptow.",
+        "Waliduj dane wejsciowe i oznacz ciasteczka sesyjne flagami HttpOnly oraz Secure."
+      ]
+    },
+    "command_injection": {
+      "severity": "KRYTYCZNY",
+      "label": "Wstrzykniecie polecen systemowych (Command Injection)",
+      "ryzyko": "Dane z formularza trafiaja do polecenia powloki systemu. Atakujacy wykonuje dowolne komendy na urzadzeniu - to pelne przejecie (typowe w tanich urzadzeniach IoT).",
+      "recommendations": [
+        "Nie buduj polecen powloki z danych uzytkownika; uzywaj natywnych API jezyka zamiast wywolan systemowych.",
+        "Jesli wywolanie zewnetrznego programu jest konieczne, uzyj bezpiecznego API z lista argumentow (bez shell=True) i scislej bialej listy wartosci.",
+        "Uruchamiaj uslugi na koncie o minimalnych uprawnieniach i aktualizuj firmware urzadzenia."
+      ]
+    },
     "default_credentials": {
       "severity": "KRYTYCZNY",
       "label": "Zlamano logowanie domyslnym / slabym haslem",

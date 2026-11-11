@@ -52,7 +52,8 @@ def build_recommendations(final_report, kb_path=DEFAULT_KB, verbose=False):
     fuzzing = final_report.get("fuzzing") or {}
     auth = final_report.get("auth_bypass") or {}
 
-    ip = recon.get("ip") or fuzzing.get("ip") or (auth or {}).get("ip")
+    ip = recon.get("ip") or fuzzing.get("ip") or (auth or {}).get("ip") \
+        or (final_report.get("injection") or {}).get("ip")
 
     # Slownik id -> item, zeby nie powtarzac tej samej rekomendacji wiele razy.
     items = {}
@@ -61,9 +62,12 @@ def build_recommendations(final_report, kb_path=DEFAULT_KB, verbose=False):
     for port_data in recon.get("open_ports", []):
         service = str(port_data.get("service", "")).lower()
         port = port_data.get("port")
-        # Dopasowanie po fragmencie nazwy uslugi (np. "ssl/http" zawiera "http").
+        # Rozbijamy nazwe uslugi na tokeny (np. "ssl/http" -> ["ssl", "http"]),
+        # zeby dopasowanie bylo dokladne. Dzieki temu "http" nie wpada
+        # bledne w "https" i panel HTTPS nie dostaje rekomendacji dla HTTP.
+        service_tokens = service.replace("/", " ").split()
         for key, entry in services_kb.items():
-            if key in service and key not in items:
+            if key in service_tokens and key not in items:
                 trigger = f"Usluga '{service}' na porcie {port}"
                 items[key] = _make_item(key, entry, trigger)
 
@@ -85,6 +89,16 @@ def build_recommendations(final_report, kb_path=DEFAULT_KB, verbose=False):
             items["auth_protected_endpoint"] = _make_item(
                 "auth_protected_endpoint", findings_kb["auth_protected_endpoint"], trigger
             )
+
+    # --- 2b. Podatnosci wstrzykniec (XSS / SQLi / CMDi) ----------------------
+    injection = final_report.get("injection") or {}
+    vuln_map = {"XSS": "xss_reflected", "SQLi": "sql_injection", "CMDi": "command_injection"}
+    for vuln in injection.get("vulnerabilities", []):
+        key = vuln_map.get(vuln.get("type"))
+        if key and key not in items and key in findings_kb:
+            trigger = (f"{vuln.get('type')} w polu '{vuln.get('field')}' "
+                       f"({vuln.get('method')}) @ {vuln.get('form_action')}")
+            items[key] = _make_item(key, findings_kb[key], trigger)
 
     # --- 3. Zlamane loginy (najwazniejsze) -----------------------------------
     logins = auth.get("successful_logins", []) if auth else []
