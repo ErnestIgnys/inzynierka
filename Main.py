@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 
 import argparse
+import ipaddress
 import json
 import os
 
 from Port_Scanner import scan_web_ports
 from Path_Fuzzer import run_directory_fuzzing
+from Injection_Tester import run_injection_tests
 from Auth_Bruteforcer import run_auth_bruteforce
 from Recommender import build_recommendations
 
@@ -18,8 +20,16 @@ def main():
     parser.add_argument("-pw", "--passwords", default="kredki.txt", help="Słownik z hasłami (domyślnie: kredki.txt)")
     parser.add_argument("-v", "--verbose", action="store_true", help="Wyświetla wyniki na bieżąco w terminalu")
     parser.add_argument("-sa", "--save-all", action="store_true", help="Zachowuje pliki pośrednie")
+    parser.add_argument("--no-injection", action="store_true", help="Pomija etap testów wstrzyknięć (XSS/SQLi/CMDi)")
     
     args = parser.parse_args()
+
+    # Walidacja celu: przepuszczamy do nmap tylko poprawny adres IP (jak w app.py).
+    try:
+        ipaddress.ip_address(args.target)
+    except ValueError:
+        print(f"[!] BŁĄD: Niepoprawny adres IP: '{args.target}'.")
+        return
 
     # Zabezpieczenia: czy pliki fizycznie istnieją na dysku przed startem?
     if not os.path.exists(args.wordlist):
@@ -42,7 +52,14 @@ def main():
 
     # 2. Ffuf
     fuzz_results = run_directory_fuzzing(nmap_results, args.wordlist, verbose=args.verbose, save_all=args.save_all)
-    
+
+    # 2b. Testy wstrzykniec (XSS / SQLi / CMDi) na znalezionych formularzach
+    if args.no_injection:
+        if args.verbose: print("\n[i] Pomijam etap testów wstrzyknięć (--no-injection).")
+        injection_results = None
+    else:
+        injection_results = run_injection_tests(fuzz_results, verbose=args.verbose, save_all=args.save_all)
+
     # 3. Bruteforce Logowań (używamy args.passwords)
     auth_results = run_auth_bruteforce(fuzz_results, pass_wordlist=args.passwords, verbose=args.verbose)
 
@@ -50,6 +67,7 @@ def main():
     report_data = {
         "recon": nmap_results,
         "fuzzing": fuzz_results,
+        "injection": injection_results,
         "auth_bypass": auth_results,
     }
     recommendations = build_recommendations(report_data, verbose=args.verbose)
@@ -60,6 +78,7 @@ def main():
         json.dump({
             "recon": nmap_results,
             "fuzzing": fuzz_results,
+            "injection": injection_results,
             "auth_bypass": auth_results,
             "recommendations": recommendations
         }, f, indent=4)
