@@ -5,3 +5,7 @@ __pycache__/
 final_report_*.json
 ffuf_*.json
 nmap_*.xml
+
+# Surowy, pelny katalog CISA KEV (~1.9 MB, odtwarzalny; wersjonujemy tylko
+# przefiltrowany podzbior data/kev/kev_iot_subset.json).
+data/kev/known_exploited_vulnerabilities.json

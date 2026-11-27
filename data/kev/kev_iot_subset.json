@@ -1,0 +1,1569 @@
+{
+  "source_catalogVersion": "2026.11.25",
+  "scope": "consumer-iot-home-network",
+  "count": 104,
+  "vulnerabilities": [
+    {
+      "cveID": "CVE-2024-10441",
+      "vendorProject": "Synology",
+      "product": "DiskStation Manager (DSM)",
+      "vulnerabilityName": "Synology DiskStation Manager (DSM) Improper Encoding or Escaping of Output Vulnerability",
+      "dateAdded": "2026-11-18",
+      "knownRansomwareCampaignUse": "Known",
+      "cwes": [
+        "CWE-116"
+      ],
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2026-67279",
+      "vendorProject": "MikroTik",
+      "product": "RouterOS",
+      "vulnerabilityName": "Mikrotik RouterOS Improper Enforcement of Behavioral Workflow Vulnerability",
+      "dateAdded": "2026-09-25",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-841"
+      ],
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2026-7273",
+      "vendorProject": "Zyxel",
+      "product": "GS1900 Series Switches",
+      "vulnerabilityName": "Zyxel GS1900 Series Switches Stack-Based Buffer Overflow Vulnerability",
+      "dateAdded": "2026-09-21",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-121"
+      ],
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2026-86060",
+      "vendorProject": "MikroTik",
+      "product": "RouterOS",
+      "vulnerabilityName": "MikroTik RouterOS Improper Neutralization of Argument Delimiters in a Command Vulnerability",
+      "dateAdded": "2026-09-10",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-88"
+      ],
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2026-67277",
+      "vendorProject": "MikroTik",
+      "product": "RouterOS",
+      "vulnerabilityName": "MikroTik RouterOS Missing Authentication for Critical Function Vulnerability",
+      "dateAdded": "2026-09-10",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-306"
+      ],
+      "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2025-29635",
+      "vendorProject": "D-Link",
+      "product": "DIR-823X",
+      "vulnerabilityName": "D-Link DIR-823X Command Injection Vulnerability",
+      "dateAdded": "2026-04-24",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-77"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2017-7921",
+      "vendorProject": "Hikvision",
+      "product": "Multiple Products",
+      "vulnerabilityName": "Hikvision Multiple Products Improper Authentication Vulnerability",
+      "dateAdded": "2026-03-05",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-287"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2018-4063",
+      "vendorProject": "Sierra Wireless",
+      "product": "AirLink ALEOS",
+      "vulnerabilityName": "Sierra Wireless AirLink ALEOS Unrestricted Upload of File with Dangerous Type Vulnerability",
+      "dateAdded": "2025-12-12",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-434"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "_category": "inne",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2022-37055",
+      "vendorProject": "D-Link",
+      "product": "Routers",
+      "vulnerabilityName": "D-Link Routers Buffer Overflow Vulnerability",
+      "dateAdded": "2025-12-08",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-120"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2023-50224",
+      "vendorProject": "TP-Link",
+      "product": "TL-WR841N",
+      "vulnerabilityName": "TP-Link TL-WR841N Authentication Bypass by Spoofing Vulnerability",
+      "dateAdded": "2025-09-03",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-290"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2025-9377",
+      "vendorProject": "TP-Link",
+      "product": "Multiple Routers",
+      "vulnerabilityName": "TP-Link Archer C7(EU) and TL-WR841N/ND(MS) OS Command Injection Vulnerability",
+      "dateAdded": "2025-09-03",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2020-24363",
+      "vendorProject": "TP-Link",
+      "product": "TL-WA855RE",
+      "vulnerabilityName": "TP-link TL-WA855RE Missing Authentication for Critical Function Vulnerability",
+      "dateAdded": "2025-09-02",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-306"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2020-25078",
+      "vendorProject": "D-Link",
+      "product": "DCS-2530L and DCS-2670L Devices",
+      "vulnerabilityName": "D-Link DCS-2530L and DCS-2670L Devices Unspecified Vulnerability",
+      "dateAdded": "2025-08-05",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [],
+      "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2020-25079",
+      "vendorProject": "D-Link",
+      "product": "DCS-2530L and DCS-2670L Devices",
+      "vulnerabilityName": "D-Link DCS-2530L and DCS-2670L Command Injection Vulnerability",
+      "dateAdded": "2025-08-05",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-77"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2022-40799",
+      "vendorProject": "D-Link",
+      "product": "DNR-322L",
+      "vulnerabilityName": "D-Link DNR-322L Download of Code Without Integrity Check Vulnerability",
+      "dateAdded": "2025-08-05",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-494"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2024-0769",
+      "vendorProject": "D-Link",
+      "product": "DIR-859 Router",
+      "vulnerabilityName": "D-Link DIR-859 Router Path Traversal Vulnerability",
+      "dateAdded": "2025-06-25",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-22"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "_category": "router/siec",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2023-33538",
+      "vendorProject": "TP-Link",
+      "product": "Multiple Routers",
+      "vulnerabilityName": "TP-Link Multiple Routers Command Injection Vulnerability",
+      "dateAdded": "2025-06-16",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-77"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2021-32030",
+      "vendorProject": "ASUS",
+      "product": "Routers",
+      "vulnerabilityName": "ASUS Routers Improper Authentication Vulnerability",
+      "dateAdded": "2025-06-02",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-287"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2023-39780",
+      "vendorProject": "ASUS",
+      "product": "RT-AX55 Routers",
+      "vulnerabilityName": "ASUS RT-AX55 Routers OS Command Injection Vulnerability",
+      "dateAdded": "2025-06-02",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2024-12987",
+      "vendorProject": "DrayTek",
+      "product": "Vigor Routers",
+      "vulnerabilityName": "DrayTek Vigor Routers OS Command Injection Vulnerability",
+      "dateAdded": "2025-05-15",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2024-11120",
+      "vendorProject": "GeoVision",
+      "product": "Multiple Devices",
+      "vulnerabilityName": "GeoVision Devices OS Command Injection Vulnerability",
+      "dateAdded": "2025-05-07",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2024-6047",
+      "vendorProject": "GeoVision",
+      "product": "Multiple Devices",
+      "vulnerabilityName": "GeoVision Devices OS Command Injection Vulnerability",
+      "dateAdded": "2025-05-07",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2025-1316",
+      "vendorProject": "Edimax",
+      "product": "IC-7100 IP Camera",
+      "vulnerabilityName": "Edimax IC-7100 IP Camera OS Command Injection Vulnerability",
+      "dateAdded": "2025-03-19",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "_category": "kamera/monitoring",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2024-40891",
+      "vendorProject": "Zyxel",
+      "product": "DSL CPE Devices",
+      "vulnerabilityName": "Zyxel DSL CPE OS Command Injection Vulnerability",
+      "dateAdded": "2025-02-11",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "The impacted product could be end-of-life (EoL) and/or end-of-service (EoS). Users should discontinue product utilization if a current mitigation is unavailable.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2024-40890",
+      "vendorProject": "Zyxel",
+      "product": "DSL CPE Devices",
+      "vulnerabilityName": "Zyxel DSL CPE OS Command Injection Vulnerability",
+      "dateAdded": "2025-02-11",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "The impacted product could be end-of-life (EoL) and/or end-of-service (EoS). Users should discontinue product utilization if a current mitigation is unavailable.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2021-40407",
+      "vendorProject": "Reolink",
+      "product": "RLC-410W IP Camera",
+      "vulnerabilityName": "Reolink RLC-410W IP Camera OS Command Injection Vulnerability",
+      "dateAdded": "2024-12-18",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "The impacted product could be end-of-life (EoL) and/or end-of-service (EoS). Users should discontinue product utilization if a current mitigation is unavailable.",
+      "_category": "kamera/monitoring",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2019-11001",
+      "vendorProject": "Reolink",
+      "product": "Multiple IP Cameras",
+      "vulnerabilityName": "Reolink Multiple IP Cameras OS Command Injection Vulnerability",
+      "dateAdded": "2024-12-18",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "The impacted product could be end-of-life (EoL) and/or end-of-service (EoS). Users should discontinue product utilization if a current mitigation is unavailable.",
+      "_category": "kamera/monitoring",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2022-23227",
+      "vendorProject": "NUUO",
+      "product": "NVRmini2 Devices",
+      "vulnerabilityName": "NUUO NVRmini2 Devices Missing Authentication Vulnerability",
+      "dateAdded": "2024-12-18",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-306"
+      ],
+      "requiredAction": "The impacted product is end-of-life (EoL) and/or end-of-service (EoS). Users should discontinue utilization of the product.",
+      "_category": "kamera/monitoring",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2018-14933",
+      "vendorProject": "NUUO",
+      "product": "NVRmini Devices",
+      "vulnerabilityName": "NUUO NVRmini Devices OS Command Injection Vulnerability",
+      "dateAdded": "2024-12-18",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "The impacted product is end-of-life (EoL) and/or end-of-service (EoS). Users should discontinue utilization of the product.",
+      "_category": "kamera/monitoring",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2024-11667",
+      "vendorProject": "Zyxel",
+      "product": "Multiple Firewalls",
+      "vulnerabilityName": "Zyxel Multiple Firewalls Path Traversal Vulnerability",
+      "dateAdded": "2024-12-03",
+      "knownRansomwareCampaignUse": "Known",
+      "cwes": [
+        "CWE-22"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2020-15415",
+      "vendorProject": "DrayTek",
+      "product": "Multiple Vigor Routers",
+      "vulnerabilityName": "DrayTek Multiple Vigor Routers OS Command Injection Vulnerability",
+      "dateAdded": "2024-09-30",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2023-25280",
+      "vendorProject": "D-Link",
+      "product": "DIR-820 Router",
+      "vulnerabilityName": "D-Link DIR-820 Router OS Command Injection Vulnerability",
+      "dateAdded": "2024-09-30",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "The impacted product is end-of-life (EoL) and/or end-of-service (EoS). Users should discontinue utilization of the product.",
+      "_category": "router/siec",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2021-20124",
+      "vendorProject": "DrayTek",
+      "product": "VigorConnect",
+      "vulnerabilityName": "Draytek VigorConnect Path Traversal Vulnerability",
+      "dateAdded": "2024-09-03",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-22"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2021-20123",
+      "vendorProject": "DrayTek",
+      "product": "VigorConnect",
+      "vulnerabilityName": "Draytek VigorConnect Path Traversal Vulnerability",
+      "dateAdded": "2024-09-03",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-22"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2021-33045",
+      "vendorProject": "Dahua",
+      "product": "IP Camera Firmware",
+      "vulnerabilityName": "Dahua IP Camera Authentication Bypass Vulnerability",
+      "dateAdded": "2024-08-21",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-287"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+      "_category": "kamera/monitoring",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2021-33044",
+      "vendorProject": "Dahua",
+      "product": "IP Camera Firmware",
+      "vulnerabilityName": "Dahua IP Camera Authentication Bypass Vulnerability",
+      "dateAdded": "2024-08-21",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-287"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+      "_category": "kamera/monitoring",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2021-40655",
+      "vendorProject": "D-Link",
+      "product": "DIR-605 Router",
+      "vulnerabilityName": "D-Link DIR-605 Router Information Disclosure Vulnerability",
+      "dateAdded": "2024-05-16",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-863"
+      ],
+      "requiredAction": "This vulnerability affects legacy D-Link products. All associated hardware revisions have reached their end-of-life (EOL) or end-of-service (EOS) life cycle and should be retired and replaced per vendor instructions.",
+      "_category": "router/siec",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2014-100005",
+      "vendorProject": "D-Link",
+      "product": "DIR-600 Router",
+      "vulnerabilityName": "D-Link DIR-600 Router Cross-Site Request Forgery (CSRF) Vulnerability",
+      "dateAdded": "2024-05-16",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-352"
+      ],
+      "requiredAction": "This vulnerability affects legacy D-Link products. All associated hardware revisions have reached their end-of-life (EOL) or end-of-service (EOS) life cycle and should be retired and replaced per vendor instructions.",
+      "_category": "router/siec",
+      "_confidence": "wysoka",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2024-3273",
+      "vendorProject": "D-Link",
+      "product": "Multiple NAS Devices",
+      "vulnerabilityName": "D-Link Multiple NAS Devices Command Injection Vulnerability",
+      "dateAdded": "2024-04-11",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-77"
+      ],
+      "requiredAction": "This vulnerability affects legacy D-Link products. All associated hardware revisions have reached their end-of-life (EOL) or end-of-service (EOS) life cycle and should be retired and replaced per vendor instructions.",
+      "_category": "nas/storage",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2024-3272",
+      "vendorProject": "D-Link",
+      "product": "Multiple NAS Devices",
+      "vulnerabilityName": "D-Link Multiple NAS Devices Use of Hard-Coded Credentials Vulnerability",
+      "dateAdded": "2024-04-11",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-798"
+      ],
+      "requiredAction": "This vulnerability affects legacy D-Link products. All associated hardware revisions have reached their end-of-life (EOL) or end-of-service (EOS) life cycle and should be retired and replaced per vendor instructions.",
+      "_category": "nas/storage",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2016-20017",
+      "vendorProject": "D-Link",
+      "product": "DSL-2750B Devices",
+      "vulnerabilityName": "D-Link DSL-2750B Devices Command Injection Vulnerability",
+      "dateAdded": "2024-01-08",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-77"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2023-47565",
+      "vendorProject": "QNAP",
+      "product": "VioStor NVR",
+      "vulnerabilityName": "QNAP VioStor NVR OS Command Injection Vulnerability",
+      "dateAdded": "2023-12-21",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+      "_category": "kamera/monitoring",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2017-6884",
+      "vendorProject": "Zyxel",
+      "product": "EMG2926 Routers",
+      "vulnerabilityName": "Zyxel EMG2926 Routers Command Injection Vulnerability",
+      "dateAdded": "2023-09-18",
+      "knownRansomwareCampaignUse": "Known",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+      "_category": "router/siec",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2017-18368",
+      "vendorProject": "Zyxel",
+      "product": "P660HN-T1A Routers",
+      "vulnerabilityName": "Zyxel P660HN-T1A Routers Command Injection Vulnerability",
+      "dateAdded": "2023-08-07",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2019-17621",
+      "vendorProject": "D-Link",
+      "product": "DIR-859 Router",
+      "vulnerabilityName": "D-Link DIR-859 Router Command Execution Vulnerability",
+      "dateAdded": "2023-06-29",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply updates per vendor instructions or discontinue use of the product if updates are unavailable.",
+      "_category": "router/siec",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2019-20500",
+      "vendorProject": "D-Link",
+      "product": "DWL-2600AP Access Point",
+      "vulnerabilityName": "D-Link DWL-2600AP Access Point Command Injection Vulnerability",
+      "dateAdded": "2023-06-29",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply updates per vendor instructions or discontinue use of the product if updates are unavailable.",
+      "_category": "router/siec",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2023-27992",
+      "vendorProject": "Zyxel",
+      "product": "Multiple Network-Attached Storage (NAS) Devices",
+      "vulnerabilityName": "Zyxel Multiple NAS Devices Command Injection Vulnerability",
+      "dateAdded": "2023-06-23",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "nas/storage",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2023-33009",
+      "vendorProject": "Zyxel",
+      "product": "Multiple Firewalls",
+      "vulnerabilityName": "Zyxel Multiple Firewalls Buffer Overflow Vulnerability",
+      "dateAdded": "2023-06-05",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-120"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2023-33010",
+      "vendorProject": "Zyxel",
+      "product": "Multiple Firewalls",
+      "vulnerabilityName": "Zyxel Multiple Firewalls Buffer Overflow Vulnerability",
+      "dateAdded": "2023-06-05",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-120"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2023-28771",
+      "vendorProject": "Zyxel",
+      "product": "Multiple Firewalls",
+      "vulnerabilityName": "Zyxel Multiple Firewalls OS Command Injection Vulnerability",
+      "dateAdded": "2023-05-31",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2023-25717",
+      "vendorProject": "Ruckus Wireless",
+      "product": "Multiple Products",
+      "vulnerabilityName": "Multiple Ruckus Wireless Products CSRF and RCE Vulnerability",
+      "dateAdded": "2023-05-12",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-94"
+      ],
+      "requiredAction": "Apply updates per vendor instructions or disconnect product if it is end-of-life.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2023-1389",
+      "vendorProject": "TP-Link",
+      "product": "Archer AX21",
+      "vulnerabilityName": "TP-Link Archer AX-21 Command Injection Vulnerability",
+      "dateAdded": "2023-05-01",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-77"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2022-24990",
+      "vendorProject": "TerraMaster",
+      "product": "TerraMaster OS",
+      "vulnerabilityName": "TerraMaster OS Remote Command Execution Vulnerability",
+      "dateAdded": "2023-02-10",
+      "knownRansomwareCampaignUse": "Known",
+      "cwes": [
+        "CWE-306"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2022-27593",
+      "vendorProject": "QNAP",
+      "product": "Photo Station",
+      "vulnerabilityName": "QNAP Photo Station Externally Controlled Reference Vulnerability",
+      "dateAdded": "2022-09-08",
+      "knownRansomwareCampaignUse": "Known",
+      "cwes": [
+        "CWE-610"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "nas/storage",
+      "_confidence": "wysoka",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2022-26258",
+      "vendorProject": "D-Link",
+      "product": "DIR-820L",
+      "vulnerabilityName": "D-Link DIR-820L Remote Code Execution Vulnerability",
+      "dateAdded": "2022-09-08",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "The impacted product is end-of-life and should be disconnected if still in use.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2018-7445",
+      "vendorProject": "MikroTik",
+      "product": "RouterOS",
+      "vulnerabilityName": "MikroTik RouterOS Stack-Based Buffer Overflow Vulnerability",
+      "dateAdded": "2022-09-08",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-119"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2018-6530",
+      "vendorProject": "D-Link",
+      "product": "Multiple Routers",
+      "vulnerabilityName": "D-Link Multiple Routers OS Command Injection Vulnerability",
+      "dateAdded": "2022-09-08",
+      "knownRansomwareCampaignUse": "Known",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "The vendor D-Link published an advisory stating the fix under CVE-2018-20114 properly patches KEV entry CVE-2018-6530. If the device is still supported, apply updates per vendor instructions. If the affected device has since entered its end-of-life, it should be disconnected if still in use.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2017-5521",
+      "vendorProject": "NETGEAR",
+      "product": "Multiple Devices",
+      "vulnerabilityName": "NETGEAR Multiple Devices Exposure of Sensitive Information Vulnerability",
+      "dateAdded": "2022-09-08",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-200"
+      ],
+      "requiredAction": "Apply updates per vendor instructions. If the affected device has since entered end-of-life, it should be disconnected if still in use.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2011-4723",
+      "vendorProject": "D-Link",
+      "product": "DIR-300 Router",
+      "vulnerabilityName": "D-Link DIR-300 Router Cleartext Storage of a Password Vulnerability",
+      "dateAdded": "2022-09-08",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-310"
+      ],
+      "requiredAction": "The impacted product is end-of-life and should be disconnected if still in use.",
+      "_category": "router/siec",
+      "_confidence": "wysoka",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2019-7195",
+      "vendorProject": "QNAP",
+      "product": "Photo Station",
+      "vulnerabilityName": "QNAP Photo Station Path Traversal Vulnerability",
+      "dateAdded": "2022-06-08",
+      "knownRansomwareCampaignUse": "Known",
+      "cwes": [
+        "CWE-22"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2019-7194",
+      "vendorProject": "QNAP",
+      "product": "Photo Station",
+      "vulnerabilityName": "QNAP Photo Station Path Traversal Vulnerability",
+      "dateAdded": "2022-06-08",
+      "knownRansomwareCampaignUse": "Known",
+      "cwes": [
+        "CWE-22"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2019-7193",
+      "vendorProject": "QNAP",
+      "product": "QTS",
+      "vulnerabilityName": "QNAP QTS Improper Input Validation Vulnerability",
+      "dateAdded": "2022-06-08",
+      "knownRansomwareCampaignUse": "Known",
+      "cwes": [
+        "CWE-20"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2019-7192",
+      "vendorProject": "QNAP",
+      "product": "Photo Station",
+      "vulnerabilityName": "QNAP Photo Station Improper Access Control Vulnerability",
+      "dateAdded": "2022-06-08",
+      "knownRansomwareCampaignUse": "Known",
+      "cwes": [
+        "CWE-863"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "nas/storage",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2017-6862",
+      "vendorProject": "NETGEAR",
+      "product": "Multiple Devices",
+      "vulnerabilityName": "NETGEAR Multiple Devices Buffer Overflow Vulnerability",
+      "dateAdded": "2022-06-08",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-119"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2018-19953",
+      "vendorProject": "QNAP",
+      "product": "Network Attached Storage (NAS)",
+      "vulnerabilityName": "QNAP NAS File Station Cross-Site Scripting Vulnerability",
+      "dateAdded": "2022-05-24",
+      "knownRansomwareCampaignUse": "Known",
+      "cwes": [
+        "CWE-79",
+        "CWE-80"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "nas/storage",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2018-19949",
+      "vendorProject": "QNAP",
+      "product": "Network Attached Storage (NAS)",
+      "vulnerabilityName": "QNAP NAS File Station Command Injection Vulnerability",
+      "dateAdded": "2022-05-24",
+      "knownRansomwareCampaignUse": "Known",
+      "cwes": [
+        "CWE-20",
+        "CWE-77",
+        "CWE-78"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "nas/storage",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2018-19943",
+      "vendorProject": "QNAP",
+      "product": "Network Attached Storage (NAS)",
+      "vulnerabilityName": "QNAP NAS File Station Cross-Site Scripting Vulnerability",
+      "dateAdded": "2022-05-24",
+      "knownRansomwareCampaignUse": "Known",
+      "cwes": [
+        "CWE-79",
+        "CWE-80"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "nas/storage",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2022-30525",
+      "vendorProject": "Zyxel",
+      "product": "Multiple Firewalls",
+      "vulnerabilityName": "Zyxel Multiple Firewalls OS Command Injection Vulnerability",
+      "dateAdded": "2022-05-16",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2019-16057",
+      "vendorProject": "D-Link",
+      "product": "DNS-320 Storage Device",
+      "vulnerabilityName": "D-Link DNS-320 Remote Code Execution Vulnerability",
+      "dateAdded": "2022-04-15",
+      "knownRansomwareCampaignUse": "Known",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "The impacted product is end-of-life and should be disconnected if still in use.",
+      "_category": "nas/storage",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2020-2509",
+      "vendorProject": "QNAP",
+      "product": "QNAP Network-Attached Storage (NAS)",
+      "vulnerabilityName": "QNAP Network-Attached Storage (NAS) Command Injection Vulnerability",
+      "dateAdded": "2022-04-11",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-77",
+        "CWE-78"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "nas/storage",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2021-45382",
+      "vendorProject": "D-Link",
+      "product": "Multiple Routers",
+      "vulnerabilityName": "D-Link Multiple Routers Remote Code Execution Vulnerability",
+      "dateAdded": "2022-04-04",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "The impacted product is end-of-life and should be disconnected if still in use.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2021-28799",
+      "vendorProject": "QNAP",
+      "product": "Network Attached Storage (NAS)",
+      "vulnerabilityName": "QNAP NAS Improper Authorization Vulnerability",
+      "dateAdded": "2022-03-31",
+      "knownRansomwareCampaignUse": "Known",
+      "cwes": [
+        "CWE-285"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "nas/storage",
+      "_confidence": "wysoka",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2018-10562",
+      "vendorProject": "Dasan",
+      "product": "Gigabit Passive Optical Network (GPON) Routers",
+      "vulnerabilityName": "Dasan GPON Routers Command Injection Vulnerability",
+      "dateAdded": "2022-03-31",
+      "knownRansomwareCampaignUse": "Known",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "The impacted product is end-of-life and should be disconnected if still in use.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2018-10561",
+      "vendorProject": "Dasan",
+      "product": "Gigabit Passive Optical Network (GPON) Routers",
+      "vulnerabilityName": "Dasan GPON Routers Authentication Bypass Vulnerability",
+      "dateAdded": "2022-03-31",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-287"
+      ],
+      "requiredAction": "The impacted product is end-of-life and should be disconnected if still in use.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2020-9377",
+      "vendorProject": "D-Link",
+      "product": "DIR-610 Devices",
+      "vulnerabilityName": "D-Link DIR-610 Devices Remote Command Execution",
+      "dateAdded": "2022-03-25",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "The impacted product is end-of-life and should be disconnected if still in use.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2020-9054",
+      "vendorProject": "Zyxel",
+      "product": "Multiple Network-Attached Storage (NAS) Devices",
+      "vulnerabilityName": "Zyxel Multiple NAS Devices OS Command Injection Vulnerability",
+      "dateAdded": "2022-03-25",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "nas/storage",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2020-2506",
+      "vendorProject": "QNAP Systems",
+      "product": "Helpdesk",
+      "vulnerabilityName": "QNAP Helpdesk Improper Access Control Vulnerability",
+      "dateAdded": "2022-03-25",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-284"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2019-16920",
+      "vendorProject": "D-Link",
+      "product": "Multiple Routers",
+      "vulnerabilityName": "D-Link Multiple Routers Command Injection Vulnerability",
+      "dateAdded": "2022-03-25",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "The impacted product is end-of-life and should be disconnected if still in use.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2018-14839",
+      "vendorProject": "LG",
+      "product": "N1A1 NAS",
+      "vulnerabilityName": "LG N1A1 NAS Remote Command Execution Vulnerability",
+      "dateAdded": "2022-03-25",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "nas/storage",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2017-6334",
+      "vendorProject": "NETGEAR",
+      "product": "DGN2200 Devices",
+      "vulnerabilityName": "NETGEAR DGN2200 Devices OS Command Injection Vulnerability",
+      "dateAdded": "2022-03-25",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "The impacted product is end-of-life and should be disconnected if still in use.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2016-1555",
+      "vendorProject": "NETGEAR",
+      "product": "Wireless Access Point (WAP) Devices",
+      "vulnerabilityName": "NETGEAR Multiple WAP Devices Command Injection Vulnerability",
+      "dateAdded": "2022-03-25",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-77"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "router/siec",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2016-11021",
+      "vendorProject": "D-Link",
+      "product": "DCS-930L Devices",
+      "vulnerabilityName": "D-Link DCS-930L Devices OS Command Injection Vulnerability",
+      "dateAdded": "2022-03-25",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "The impacted product is end-of-life and should be disconnected if still in use.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2016-10174",
+      "vendorProject": "NETGEAR",
+      "product": "WNR2000v5 Router",
+      "vulnerabilityName": "NETGEAR WNR2000v5 Router Buffer Overflow Vulnerability",
+      "dateAdded": "2022-03-25",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-119"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "router/siec",
+      "_confidence": "wysoka",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2015-3035",
+      "vendorProject": "TP-Link",
+      "product": "Multiple Archer Devices",
+      "vulnerabilityName": "TP-Link Multiple Archer Devices Directory Traversal Vulnerability",
+      "dateAdded": "2022-03-25",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-22"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2015-1187",
+      "vendorProject": "D-Link and TRENDnet",
+      "product": "Multiple Devices",
+      "vulnerabilityName": "D-Link and TRENDnet Multiple Devices Remote Code Execution Vulnerability",
+      "dateAdded": "2022-03-25",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-287"
+      ],
+      "requiredAction": "The impacted product is end-of-life and should be disconnected if still in use.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2013-5223",
+      "vendorProject": "D-Link",
+      "product": "DSL-2760U",
+      "vulnerabilityName": "D-Link DSL-2760U Gateway Cross-Site Scripting Vulnerability",
+      "dateAdded": "2022-03-25",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-79"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2017-6077",
+      "vendorProject": "NETGEAR",
+      "product": "Wireless Router DGN2200",
+      "vulnerabilityName": "NETGEAR DGN2200 Remote Code Execution Vulnerability",
+      "dateAdded": "2022-03-07",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "router/siec",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2016-6277",
+      "vendorProject": "NETGEAR",
+      "product": "Multiple Routers",
+      "vulnerabilityName": "NETGEAR Multiple Routers Remote Code Execution Vulnerability",
+      "dateAdded": "2022-03-07",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-352"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2015-2051",
+      "vendorProject": "D-Link",
+      "product": "DIR-645 Router",
+      "vulnerabilityName": "D-Link DIR-645 Router Remote Code Execution Vulnerability",
+      "dateAdded": "2022-02-10",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-77"
+      ],
+      "requiredAction": "The impacted product is end-of-life and should be disconnected if still in use.",
+      "_category": "router/siec",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2021-36260",
+      "vendorProject": "Hikvision",
+      "product": "Security cameras web server",
+      "vulnerabilityName": "Hikvision Improper Input Validation",
+      "dateAdded": "2022-01-10",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "kamera/monitoring",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2018-14847",
+      "vendorProject": "MikroTik",
+      "product": "RouterOS",
+      "vulnerabilityName": "MikroTik Router OS Directory Traversal Vulnerability",
+      "dateAdded": "2021-12-01",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-22"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "router/siec",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2020-5735",
+      "vendorProject": "Amcrest",
+      "product": "Cameras and Network Video Recorder (NVR)",
+      "vulnerabilityName": "Amcrest Cameras and NVR Stack-based Buffer Overflow Vulnerability",
+      "dateAdded": "2021-11-03",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-121"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "kamera/monitoring",
+      "_confidence": "wysoka",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2021-20090",
+      "vendorProject": "Arcadyan",
+      "product": "Buffalo Firmware",
+      "vulnerabilityName": "Arcadyan Buffalo Firmware Path Traversal Vulnerability",
+      "dateAdded": "2021-11-03",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-22"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2020-29557",
+      "vendorProject": "D-Link",
+      "product": "DIR-825 R1 Devices",
+      "vulnerabilityName": "D-Link DIR-825 R1 Devices Buffer Overflow Vulnerability",
+      "dateAdded": "2021-11-03",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-119"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2020-25506",
+      "vendorProject": "D-Link",
+      "product": "DNS-320 Device",
+      "vulnerabilityName": "D-Link DNS-320 Device Command Injection Vulnerability",
+      "dateAdded": "2021-11-03",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2020-8515",
+      "vendorProject": "DrayTek",
+      "product": "Multiple Vigor Routers",
+      "vulnerabilityName": "Multiple DrayTek Vigor Routers Web Management Page Vulnerability",
+      "dateAdded": "2021-11-03",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2020-26919",
+      "vendorProject": "NETGEAR",
+      "product": "JGS516PE Devices",
+      "vulnerabilityName": "Netgear JGS516PE Devices Missing Function Level Access Control Vulnerability",
+      "dateAdded": "2021-11-03",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2019-19356",
+      "vendorProject": "Netis",
+      "product": "WF2419 Devices",
+      "vulnerabilityName": "Netis WF2419 Devices Remote Code Execution Vulnerability",
+      "dateAdded": "2021-11-03",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "router/siec",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2021-35395",
+      "vendorProject": "Realtek",
+      "product": "AP-Router SDK",
+      "vulnerabilityName": "Realtek AP-Router SDK Buffer Overflow Vulnerability",
+      "dateAdded": "2021-11-03",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-20",
+        "CWE-122"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "router/siec",
+      "_confidence": "wysoka",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2020-10181",
+      "vendorProject": "Sumavision",
+      "product": "Enhanced Multimedia Router (EMR)",
+      "vulnerabilityName": "Sumavision EMR Cross-Site Request Forgery (CSRF) Vulnerability",
+      "dateAdded": "2021-11-03",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-352"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2021-31755",
+      "vendorProject": "Tenda",
+      "product": "AC11 Router",
+      "vulnerabilityName": "Tenda AC11 Router Stack Buffer Overflow Vulnerability",
+      "dateAdded": "2021-11-03",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-787"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "router/siec",
+      "_confidence": "wysoka",
+      "_cwe_web": false
+    },
+    {
+      "cveID": "CVE-2020-10987",
+      "vendorProject": "Tenda",
+      "product": "AC1900 Router AC15 Model",
+      "vulnerabilityName": "Tenda AC1900 Router AC15 Model Remote Code Execution Vulnerability",
+      "dateAdded": "2021-11-03",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "router/siec",
+      "_confidence": "wysoka",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2018-14558",
+      "vendorProject": "Tenda",
+      "product": "AC7, AC9, and AC10 Routers",
+      "vulnerabilityName": "Tenda AC7, AC9, and AC10 Routers Command Injection Vulnerability",
+      "dateAdded": "2021-11-03",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-78"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "router/siec",
+      "_confidence": "srednia",
+      "_cwe_web": true
+    },
+    {
+      "cveID": "CVE-2020-29583",
+      "vendorProject": "Zyxel",
+      "product": "Multiple Products",
+      "vulnerabilityName": "Zyxel Multiple Products Use of Hard-Coded Credentials Vulnerability",
+      "dateAdded": "2021-11-03",
+      "knownRansomwareCampaignUse": "Unknown",
+      "cwes": [
+        "CWE-522"
+      ],
+      "requiredAction": "Apply updates per vendor instructions.",
+      "_category": "inne",
+      "_confidence": "srednia",
+      "_cwe_web": false
+    }
+  ]
+}

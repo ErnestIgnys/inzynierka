@@ -9,6 +9,7 @@ from Port_Scanner import scan_web_ports
 from Path_Fuzzer import run_directory_fuzzing
 from Injection_Tester import run_injection_tests
 from Auth_Bruteforcer import run_auth_bruteforce
+from CVE_Enricher import enrich_with_kev
 from Recommender import build_recommendations
 
 def main():
@@ -21,6 +22,7 @@ def main():
     parser.add_argument("-v", "--verbose", action="store_true", help="Wyświetla wyniki na bieżąco w terminalu")
     parser.add_argument("-sa", "--save-all", action="store_true", help="Zachowuje pliki pośrednie")
     parser.add_argument("--no-injection", action="store_true", help="Pomija etap testów wstrzyknięć (XSS/SQLi/CMDi)")
+    parser.add_argument("--vendor", default=None, help="Marka urządzenia (np. TP-Link) - zawęża dopasowanie znanych CVE z CISA KEV")
     
     args = parser.parse_args()
 
@@ -60,6 +62,9 @@ def main():
     else:
         injection_results = run_injection_tests(fuzz_results, verbose=args.verbose, save_all=args.save_all)
 
+    # 2c. Znane, aktywnie wykorzystywane luki (CISA KEV) - po marce i/lub bannerze
+    kev_results = enrich_with_kev(nmap_results, vendor_hint=args.vendor, verbose=args.verbose)
+
     # 3. Bruteforce Logowań (używamy args.passwords)
     auth_results = run_auth_bruteforce(fuzz_results, pass_wordlist=args.passwords, verbose=args.verbose)
 
@@ -68,6 +73,7 @@ def main():
         "recon": nmap_results,
         "fuzzing": fuzz_results,
         "injection": injection_results,
+        "kev": kev_results,
         "auth_bypass": auth_results,
     }
     recommendations = build_recommendations(report_data, verbose=args.verbose)
@@ -79,6 +85,7 @@ def main():
             "recon": nmap_results,
             "fuzzing": fuzz_results,
             "injection": injection_results,
+            "kev": kev_results,
             "auth_bypass": auth_results,
             "recommendations": recommendations
         }, f, indent=4)

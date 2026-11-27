@@ -84,6 +84,21 @@ header p {
     border-color: var(--orange);
 }
 
+.scan-form select {
+    flex: 1 1 200px;
+    padding: .8rem 1rem;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--navy-900);
+    border: 1px solid var(--navy-600);
+    border-radius: 8px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color .15s;
+}
+
+.scan-form select:focus { border-color: var(--orange); }
+
 .scan-form button {
     padding: .8rem 1.6rem;
     font-size: 1rem;
@@ -203,6 +218,50 @@ tbody tr:hover { background: var(--navy-700); }
     font-family: "SFMono-Regular", Consolas, monospace;
     color: var(--green);
     font-weight: 600;
+}
+
+/* ---- Sekcja wstrzykniec (XSS / SQLi / CMDi) ---------------------------- */
+.injection-section h2 { border-bottom-color: var(--red); color: var(--red); }
+.injection-section table th { color: var(--red); }
+
+/* Plakietka typu podatnosci - kolor zalezny od rodzaju. */
+.badge.vuln-XSS  { background: #e8c93a; color: #1a1000; }
+.badge.vuln-SQLi { background: var(--orange); color: #1a1000; }
+.badge.vuln-CMDi { background: var(--red); color: #fff; }
+
+.payload {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    color: var(--orange-soft);
+}
+
+/* ---- Sekcja KEV (znane, aktywnie wykorzystywane luki) ------------------ */
+.kev-section h2 {
+    border-bottom-color: #c77dff;
+    color: #c77dff;
+}
+
+.kev-meta {
+    margin: 0 0 .9rem;
+    font-size: .85rem;
+    color: var(--text-dim);
+}
+
+.kev-cwe {
+    margin: 0 0 .5rem;
+    font-size: .82rem;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    color: var(--text-dim);
+}
+
+.kev-ransom {
+    display: inline-block;
+    margin-left: .4rem;
+    padding: .1rem .45rem;
+    border-radius: 6px;
+    font-size: .72rem;
+    font-weight: 700;
+    background: var(--red);
+    color: #fff;
 }
 
 /* ---- Sekcja Blue Team (rekomendacje) ----------------------------------- */

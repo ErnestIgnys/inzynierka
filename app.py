@@ -28,7 +28,9 @@ from flask import Flask, jsonify, render_template, request
 # Te same importy co w Main.py - logika modulow pozostaje nietknieta.
 from Port_Scanner import scan_web_ports
 from Path_Fuzzer import run_directory_fuzzing
+from Injection_Tester import run_injection_tests
 from Auth_Bruteforcer import run_auth_bruteforce
+from CVE_Enricher import enrich_with_kev, list_brands
 from Recommender import build_recommendations
 
 app = Flask(__name__)
@@ -44,8 +46,8 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 @app.route("/", methods=["GET"])
 def index():
-    """Serwuje strone glowna."""
-    return render_template("index.html")
+    """Serwuje strone glowna. Lista marek do dropdownu pochodzi z podzbioru KEV."""
+    return render_template("index.html", brands=list_brands())
 
 
 @app.route("/scan", methods=["POST"])
@@ -53,10 +55,10 @@ def scan():
     """
     Synchroniczny endpoint skanowania.
 
-    Przyjmuje JSON: { "target": "<IP>" }
+    Przyjmuje JSON: { "target": "<IP>", "vendor": "<marka|puste>" }
     Blokuje sie do konca calego skanu i zwraca na koncu caly wynik w ksztalcie
     identycznym jak final_report w Main.py:
-        { "recon": ..., "fuzzing": ..., "auth_bypass": ... }
+        { "recon": ..., "fuzzing": ..., "injection": ..., "kev": ..., "auth_bypass": ... }
     """
     # --- 1. Walidacja wejscia -------------------------------------------------
     data = request.get_json(silent=True)
@@ -66,6 +68,14 @@ def scan():
     target = str(data["target"]).strip()
     if not target:
         return jsonify({"error": "Pole 'target' jest puste."}), 400
+
+    # Opcjonalna marka urzadzenia. Uzywana wylacznie do dopasowania CVE z KEV
+    # (string vs lokalny JSON) - nigdy nie trafia do nmap/ffuf/shella.
+    # Walidacja biala lista: przyjmujemy tylko marke obecna w podzbiorze KEV,
+    # inaczej traktujemy jak brak wyboru (None).
+    vendor = str(data.get("vendor") or "").strip()
+    valid_brands = {b.lower(): b for b in list_brands()}
+    vendor = valid_brands.get(vendor.lower())  # kanoniczna nazwa albo None
 
     # Nie przepuszczamy surowego stringa od usera do nmap/ffuf - najpierw
     # sprawdzamy, ze to poprawny adres IP.
@@ -91,9 +101,13 @@ def scan():
         if not nmap_results or not nmap_results.get("open_ports"):
             # Brak otwartych portow - zwracamy spojny raport (HTTP 200),
             # front pokaze "Brak otwartych portow HTTP/HTTPS".
+            recon = nmap_results or {"ip": target, "open_ports": []}
             empty_report = {
-                "recon": nmap_results or {"ip": target, "open_ports": []},
+                "recon": recon,
                 "fuzzing": None,
+                "injection": None,
+                # Marka moze pasowac do KEV nawet bez otwartych portow web.
+                "kev": enrich_with_kev(recon, vendor_hint=vendor),
                 "auth_bypass": None,
             }
             empty_report["recommendations"] = build_recommendations(empty_report)
@@ -102,6 +116,12 @@ def scan():
         # KROK 2: Ffuf
         fuzz_results = run_directory_fuzzing(nmap_results, wordlist_path)
 
+        # KROK 2b: Testy wstrzykniec (XSS / SQLi / CMDi) na znalezionych formularzach
+        injection_results = run_injection_tests(fuzz_results)
+
+        # KROK 2c: Znane, aktywnie wykorzystywane luki (CISA KEV)
+        kev_results = enrich_with_kev(nmap_results, vendor_hint=vendor)
+
         # KROK 3: Bruteforce logowan
         auth_results = run_auth_bruteforce(fuzz_results, pass_wordlist=passwords_path)
 
@@ -109,6 +129,8 @@ def scan():
         report_data = {
             "recon": nmap_results,
             "fuzzing": fuzz_results,
+            "injection": injection_results,
+            "kev": kev_results,
             "auth_bypass": auth_results,
         }
         report_data["recommendations"] = build_recommendations(report_data)
