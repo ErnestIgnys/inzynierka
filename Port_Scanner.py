@@ -5,7 +5,7 @@ def scan_web_ports(target_ip, verbose=False, save_all=False):
     scanner = nmap.PortScanner()
     
     try:
-        scanner.scan(hosts=target_ip, arguments='-p 80,81,443,3000,8000,8080,8081,8443 -sV -T4')
+        scanner.scan(hosts=target_ip, arguments='-p 80,81,443,3000,8000,8080,8081,8443 -sV -T3')
         
         # Zapis XML tylko jeśli flaga -sa jest aktywna
         if save_all:
